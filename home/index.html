@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bevy — A Promise of Goodness | Premium Firm Tofu</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "forest-deep": "#183A2A",
+              "forest-primary": "#244B35",
+              "sage-muted": "#A6B39A",
+              "charcoal-warm": "#292A26",
+              "cream-soft": "#EFE8D8",
+              "ivory-warm": "#F8F4E9",
+              "light-primary": "#244B35",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#E5ECE7",
+              "light-on-primary-container": "#183A2A",
+              "light-secondary": "#436551",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#EFE8D8",
+              "light-on-secondary-container": "#292A26",
+              "light-surface": "#F8F4E9",
+              "light-on-surface": "#292A26",
+              "light-surface-variant": "#EFE8D8",
+              "light-on-surface-variant": "#3A3C36",
+              "light-outline": "#828F77",
+              "light-outline-variant": "#D2CABA",
+              "dark-primary": "#8DB49B",
+              "dark-on-primary": "#0A2416",
+              "dark-primary-container": "#183A2A",
+              "dark-on-primary-container": "#C8DECF",
+              "dark-secondary": "#B8C9BD",
+              "dark-on-secondary": "#1E3426",
+              "dark-secondary-container": "#2B3C30",
+              "dark-on-secondary-container": "#DDE8DF",
+              "dark-surface": "#18201B",
+              "dark-on-surface": "#EFE8D8",
+              "dark-surface-variant": "#253028",
+              "dark-on-surface-variant": "#C2CBC3",
+              "dark-outline": "#7A8A7C",
+              "dark-outline-variant": "#3E4C41",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "24px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              "gutter-2xl": "48px",
+              "section-sm": "48px",
+              "section-md": "72px",
+              "section-lg": "96px",
+              "page-margin": "24px",
+            },
+            fontFamily: {
+              display: ['"Playfair Display"', "sans-serif"],
+              headline: ['"Playfair Display"', "sans-serif"],
+              title: ['"Raleway"', "sans-serif"],
+              body: ['"Raleway"', "sans-serif"],
+              label: ['"Raleway"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "56px",
+                {
+                  lineHeight: "64px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-md": [
+                "42px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-md-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "36px",
+                {
+                  lineHeight: "44px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg-mobile": [
+                "26px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "28px",
+                { lineHeight: "36px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "headline-md-mobile": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "title-lg": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-md": [
+                "16px",
+                {
+                  lineHeight: "22px",
+                  letterSpacing: "0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "body-md": [
+                "15px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "250ms",
+              "surface-exit": "180ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Raleway:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+    <link rel="stylesheet" href="../styles/photo-treatment.css" />
+  </head>
+  <body
+    class="bg-ivory-warm text-charcoal-warm font-body min-h-[1024px] flex flex-col antialiased selection:bg-forest-primary selection:text-white"
+    data-stitch-vh="min-h-[1024px]===min-h-screen"
+  >
+    <!-- TOP ETHOS BAR -->
+    <div
+      class="bg-forest-deep text-cream-soft text-label-sm py-2 px-4 text-center tracking-widest uppercase font-semibold"
+    >
+      Plant Powered · Thoughtfully Made in Hattargi, Belagavi · By U K Food
+      Industries
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-ivory-warm/95 backdrop-blur-sm border-b border-light-outline-variant/60 transition-all duration-300"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Original Bevy Logo Image -->
+        <a href="../home/index.html" class="flex items-center gap-4 group">
+          <img
+            src="../public/19.png"
+            alt="Bevy — A promise of goodness"
+            class="h-12 w-auto object-contain mix-blend-multiply"
+          />
+          <span
+            class="hidden lg:inline-block text-xs uppercase tracking-widest font-semibold text-forest-primary/70 border-l border-light-outline-variant/80 pl-4 py-1"
+          >
+            A promise of goodness
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a
+            href="../home/index.html"
+            class="text-forest-primary font-semibold text-body-md border-b-2 border-forest-primary pb-0.5"
+            >Home</a
+          >
+          <a
+            href="../product/OurProduct.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Our Product</a
+          >
+          <a
+            href="../recipes/Recipes.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Recipes</a
+          >
+          <a
+            href="../story/OurStory.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Our Story</a
+          >
+          <a
+            href="../enquiries/BusinessEnquiries.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Business Enquiries</a
+          >
+          <a
+            href="../contact/Contact.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Desktop Primary CTA & Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a
+            href="../enquiries/BusinessEnquiries.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center px-5 py-2.5 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full transition-colors duration-state-change shadow-sm text-label-lg font-semibold"
+          >
+            <span data-design-text-token="label-lg">Enquire Now</span>
+          </a>
+
+          <!-- Mobile Menu Trigger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2 rounded-lg text-forest-primary hover:bg-cream-soft focus:outline-none"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="material-symbols-outlined text-2xl">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-cream-soft border-b border-light-outline-variant px-6 py-5 space-y-3"
+      >
+        <a
+          href="../home/index.html"
+          class="block font-semibold text-forest-primary py-2"
+          >Home</a
+        >
+        <a
+          href="../product/OurProduct.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Our Product</a
+        >
+        <a
+          href="../recipes/Recipes.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Recipes</a
+        >
+        <a
+          href="../story/OurStory.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Our Story</a
+        >
+        <a
+          href="../enquiries/BusinessEnquiries.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Business Enquiries</a
+        >
+        <a
+          href="../contact/Contact.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- SECTION 1 — HERO -->
+      <section
+        class="relative bg-cream-soft py-16 md:py-24 border-b border-light-outline-variant/60 overflow-hidden"
+      >
+        <div
+          class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+        >
+          <!-- Text Column -->
+          <div class="lg:col-span-6 space-y-6">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 bg-forest-primary/10 text-forest-primary rounded-full text-label-sm font-semibold tracking-wider uppercase"
+            >
+              <span class="w-2 h-2 rounded-full bg-forest-primary"></span>
+              PLANT POWERED. THOUGHTFULLY MADE.
+            </div>
+            <h1
+              class="font-headline text-display-lg-mobile md:text-display-lg text-forest-deep leading-tight text-balance"
+            >
+              “A promise of goodness.”
+            </h1>
+            <p
+              class="text-body-lg text-charcoal-warm/85 max-w-xl leading-relaxed text-pretty"
+            >
+              Meet Bevy — firm tofu that brings simplicity, versatility and
+              endless possibilities to your everyday cooking.
+            </p>
+            <div class="pt-4 flex flex-wrap items-center gap-4">
+              <a
+                href="../product/OurProduct.html"
+                class="inline-flex items-center gap-2 px-7 py-3.5 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full font-semibold text-label-lg transition-colors shadow-sm"
+              >
+                Discover Bevy
+                <span class="material-symbols-outlined text-base"
+                  >arrow_forward</span
+                >
+              </a>
+              <a
+                href="#recipes-carousel"
+                class="inline-flex items-center px-7 py-3.5 bg-transparent hover:bg-ivory-warm text-forest-primary border border-forest-primary rounded-full font-semibold text-label-lg transition-colors"
+              >
+                Explore Recipes
+              </a>
+            </div>
+            <div
+              class="pt-4 flex items-center gap-3 text-label-sm text-charcoal-warm/70"
+            >
+              <span
+                class="material-symbols-outlined text-forest-primary text-lg"
+                >verified</span
+              >
+              <span
+                >A brand by U K Food Industries · Hattargi, Belagavi,
+                Karnataka</span
+              >
+            </div>
+          </div>
+
+          <!-- Product Image Showcase with Real Tofu Blocks & Soybeans -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-lg lg:max-w-none">
+              <div
+                class="bg-forest-deep border border-forest-primary rounded-[24px] p-4 shadow-[0_20px_50px_rgba(24,58,42,0.15)] bevy-photo-feature"
+              >
+                <img
+                  src="../public/50.jpeg"
+                  alt="Bevy Firm Tofu Blocks and freshly cut cubes on rustic cutting board with soybeans"
+                  class="w-full object-cover rounded-[14px]"
+                />
+                <div
+                  class="mt-4 flex items-center justify-between text-label-sm text-white px-2 font-medium bevy-photo-caption"
+                >
+                  <span class="font-semibold">Bevy Firm Tofu</span>
+                  <span>Simple · Wholesome · Plant-Powered</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 — BRAND INTRODUCTION -->
+      <section
+        class="py-16 md:py-20 bg-ivory-warm border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-5xl mx-auto px-6 sm:px-8 text-center space-y-6">
+          <span
+            class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+            >Brand Introduction</span
+          >
+          <h2
+            class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep"
+          >
+            “Good food. Great company.”
+          </h2>
+          <p
+            class="text-body-lg text-charcoal-warm/80 max-w-2xl mx-auto leading-relaxed"
+          >
+            “Something simple can become something wonderful. Discover the
+            goodness of tofu and the possibilities it brings to your table.”
+          </p>
+          <div class="pt-4 flex justify-center">
+            <div class="h-0.5 w-16 bg-forest-primary/30"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — PRODUCT INTRODUCTION -->
+      <section
+        class="py-16 md:py-24 bg-white border-b border-light-outline-variant/60"
+      >
+        <div
+          class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+        >
+          <!-- Texture photograph from actual Bevy photoshoot -->
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div
+              class="relative bg-cream-soft p-4 rounded-3xl border border-light-outline-variant bevy-photo-feature"
+            >
+              <img
+                src="../public/48.jpeg"
+                alt="Actual Bevy firm tofu block and fresh cut cubes on wooden platter"
+                class="w-full h-[440px] object-cover rounded-2xl shadow-inner"
+              />
+              <div class="p-3 text-center text-label-sm text-charcoal-warm/80 bevy-photo-caption">
+                Actual Bevy firm tofu — dense, tender curd structure ready for
+                everyday pans
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Description Column -->
+          <div class="lg:col-span-6 space-y-6 order-1 lg:order-2">
+            <span
+              class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+              >Our Product</span
+            >
+            <h2
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep leading-snug"
+            >
+              “Good things begin with something simple.”
+            </h2>
+            <div
+              class="bg-ivory-warm p-6 rounded-2xl border border-light-outline-variant space-y-3"
+            >
+              <h3 class="font-headline text-headline-md text-forest-primary">
+                Bevy Firm Tofu
+              </h3>
+              <p class="text-body-md text-charcoal-warm/90 leading-relaxed">
+                “Meet Bevy Firm Tofu. With a gentle flavour and versatile
+                texture, it&#39;s ready to find its place in your kitchen — from
+                comforting curries to quick lunches and creative meals.”
+              </p>
+              <div
+                class="pt-2 flex items-center gap-3 text-label-sm text-forest-primary font-semibold"
+              >
+                <span
+                  class="px-3 py-1 bg-cream-soft rounded-lg border border-light-outline-variant"
+                  >Firm Tofu</span
+                >
+                <span>By U K Food Industries</span>
+              </div>
+            </div>
+            <div>
+              <a
+                href="../product/OurProduct.html"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full font-semibold text-label-lg transition-colors"
+              >
+                Explore Our Product
+                <span class="material-symbols-outlined text-base"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 — RECIPE INSPIRATION CAROUSEL (EXACT 6 RECIPES IN ORDER) -->
+      <section
+        id="recipes-carousel"
+        class="py-16 md:py-24 bg-cream-soft border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          >
+            <div>
+              <span
+                class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+                >Recipe Inspiration</span
+              >
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Start with Bevy &amp; follow your appetite.
+              </h2>
+              <p class="text-body-md text-charcoal-warm/80 mt-2 max-w-xl">
+                One simple ingredient. So many ways to make something delicious.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                id="prevRecipe"
+                type="button"
+                aria-label="Previous recipe slide"
+                class="w-12 h-12 rounded-full border border-forest-primary/30 flex items-center justify-center text-forest-primary bg-ivory-warm hover:bg-forest-primary hover:text-white transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined">arrow_back</span>
+              </button>
+              <button
+                id="nextRecipe"
+                type="button"
+                aria-label="Next recipe slide"
+                class="w-12 h-12 rounded-full border border-forest-primary/30 flex items-center justify-center text-forest-primary bg-ivory-warm hover:bg-forest-primary hover:text-white transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel Track Wrapper -->
+          <div class="relative overflow-hidden">
+            <div
+              id="recipeSlider"
+              class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-6 scroll-smooth"
+            >
+              <!-- Slide 1: Tofu Manchurian -->
+              <div
+                class="min-w-[300px] sm:min-w-[340px] md:min-w-[380px] snap-start flex flex-col bg-white rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm hover:border-forest-primary/40 transition-all duration-state-change group"
+              >
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/25.png"
+                    alt="Tofu Manchurian with sauce and spring onions"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-forest-deep/80 text-white text-label-sm px-3 py-1 rounded-full backdrop-blur-sm"
+                    >Recipe 1</span
+                  >
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Manchurian
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/85 italic mt-1">
+                    “Let the sauce do the talking.”
+                  </p>
+                  <div
+                    class="mt-6 pt-4 border-t border-light-outline-variant/60 flex items-center justify-between"
+                  >
+                    <span class="text-label-md text-charcoal-warm/70"
+                      >35 min · Serves 3–4</span
+                    >
+                    <a
+                      href="../recipes/Recipes.html#recipe-manchurian"
+                      class="text-forest-primary font-semibold text-label-lg group-hover:underline flex items-center gap-1"
+                    >
+                      View Recipe
+                      <span class="material-symbols-outlined text-sm"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: Palak Tofu -->
+              <div
+                class="min-w-[300px] sm:min-w-[340px] md:min-w-[380px] snap-start flex flex-col bg-white rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm hover:border-forest-primary/40 transition-all duration-state-change group"
+              >
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/26.png"
+                    alt="Palak Tofu cubes folded into vibrant spinach curry"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-forest-deep/80 text-white text-label-sm px-3 py-1 rounded-full backdrop-blur-sm"
+                    >Recipe 2</span
+                  >
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Palak Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/85 italic mt-1">
+                    “Fold into a fragrant curry.”
+                  </p>
+                  <div
+                    class="mt-6 pt-4 border-t border-light-outline-variant/60 flex items-center justify-between"
+                  >
+                    <span class="text-label-md text-charcoal-warm/70"
+                      >35 min · Serves 3–4</span
+                    >
+                    <a
+                      href="../recipes/Recipes.html#recipe-palak"
+                      class="text-forest-primary font-semibold text-label-lg group-hover:underline flex items-center gap-1"
+                    >
+                      View Recipe
+                      <span class="material-symbols-outlined text-sm"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: Tofu Sandwich -->
+              <div
+                class="min-w-[300px] sm:min-w-[340px] md:min-w-[380px] snap-start flex flex-col bg-white rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm hover:border-forest-primary/40 transition-all duration-state-change group"
+              >
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/27.png"
+                    alt="Tofu Sandwich with seared tofu slabs, lettuce and tomatoes"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-forest-deep/80 text-white text-label-sm px-3 py-1 rounded-full backdrop-blur-sm"
+                    >Recipe 3</span
+                  >
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Sandwich
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/85 italic mt-1">
+                    “A fresh perspective.”
+                  </p>
+                  <div
+                    class="mt-6 pt-4 border-t border-light-outline-variant/60 flex items-center justify-between"
+                  >
+                    <span class="text-label-md text-charcoal-warm/70"
+                      >20 min · 2 Sandwiches</span
+                    >
+                    <a
+                      href="../recipes/Recipes.html#recipe-sandwich"
+                      class="text-forest-primary font-semibold text-label-lg group-hover:underline flex items-center gap-1"
+                    >
+                      View Recipe
+                      <span class="material-symbols-outlined text-sm"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4: Ramen Bowl with Tofu -->
+              <div
+                class="min-w-[300px] sm:min-w-[340px] md:min-w-[380px] snap-start flex flex-col bg-white rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm hover:border-forest-primary/40 transition-all duration-state-change group"
+              >
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/28.png"
+                    alt="Ramen Bowl with Tofu noodles, broth and seasonal vegetables"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-forest-deep/80 text-white text-label-sm px-3 py-1 rounded-full backdrop-blur-sm"
+                    >Recipe 4</span
+                  >
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Ramen Bowl with Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/85 italic mt-1">
+                    “Bring tofu, noodles and seasonal vegetables to the table.”
+                  </p>
+                  <div
+                    class="mt-6 pt-4 border-t border-light-outline-variant/60 flex items-center justify-between"
+                  >
+                    <span class="text-label-md text-charcoal-warm/70"
+                      >30 min · Serves 2</span
+                    >
+                    <a
+                      href="../recipes/Recipes.html#recipe-ramen"
+                      class="text-forest-primary font-semibold text-label-lg group-hover:underline flex items-center gap-1"
+                    >
+                      View Recipe
+                      <span class="material-symbols-outlined text-sm"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 5: Tofu Sauté -->
+              <div
+                class="min-w-[300px] sm:min-w-[340px] md:min-w-[380px] snap-start flex flex-col bg-white rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm hover:border-forest-primary/40 transition-all duration-state-change group"
+              >
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/29.png"
+                    alt="Tofu Sauté with crisp vegetables and sesame dressing"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-forest-deep/80 text-white text-label-sm px-3 py-1 rounded-full backdrop-blur-sm"
+                    >Recipe 5</span
+                  >
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Sauté
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/85 italic mt-1">
+                    “A bright dressing and a little crunch.”
+                  </p>
+                  <div
+                    class="mt-6 pt-4 border-t border-light-outline-variant/60 flex items-center justify-between"
+                  >
+                    <span class="text-label-md text-charcoal-warm/70"
+                      >20 min · Serves 2–3</span
+                    >
+                    <a
+                      href="../recipes/Recipes.html#recipe-saute"
+                      class="text-forest-primary font-semibold text-label-lg group-hover:underline flex items-center gap-1"
+                    >
+                      View Recipe
+                      <span class="material-symbols-outlined text-sm"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 6: Korean Braised Tofu -->
+              <div
+                class="min-w-[300px] sm:min-w-[340px] md:min-w-[380px] snap-start flex flex-col bg-white rounded-2xl overflow-hidden border border-light-outline-variant shadow-sm hover:border-forest-primary/40 transition-all duration-state-change group"
+              >
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/30.png"
+                    alt="Korean Braised Tofu slices simmered in savory chili glaze"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 left-3 bg-forest-deep/80 text-white text-label-sm px-3 py-1 rounded-full backdrop-blur-sm"
+                    >Recipe 6</span
+                  >
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Korean Braised Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/85 italic mt-1">
+                    “A delicate texture that brings a gentle bite to the plate.”
+                  </p>
+                  <div
+                    class="mt-6 pt-4 border-t border-light-outline-variant/60 flex items-center justify-between"
+                  >
+                    <span class="text-label-md text-charcoal-warm/70"
+                      >25 min · Serves 3–4</span
+                    >
+                    <a
+                      href="../recipes/Recipes.html#recipe-braised"
+                      class="text-forest-primary font-semibold text-label-lg group-hover:underline flex items-center gap-1"
+                    >
+                      View Recipe
+                      <span class="material-symbols-outlined text-sm"
+                        >arrow_forward</span
+                      >
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Indicators & Bottom Action -->
+          <div
+            class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+          >
+            <div
+              id="recipeIndicators"
+              class="flex items-center gap-2.5"
+              role="tablist"
+              aria-label="Recipe inspirations"
+            >
+              <button
+                type="button"
+                data-index="0"
+                class="h-2 rounded-full transition-all duration-300 w-2.5 bg-light-outline-variant hover:bg-forest-primary/50"
+                aria-label="Recipe 1 of 6: Tofu Manchurian"
+                aria-selected="false"
+              ></button>
+              <button
+                type="button"
+                data-index="1"
+                class="h-2 rounded-full transition-all duration-300 w-2.5 bg-light-outline-variant hover:bg-forest-primary/50"
+                aria-label="Recipe 2 of 6: Palak Tofu"
+                aria-selected="false"
+              ></button>
+              <button
+                type="button"
+                data-index="2"
+                class="h-2 rounded-full transition-all duration-300 w-2.5 bg-light-outline-variant hover:bg-forest-primary/50"
+                aria-label="Recipe 3 of 6: Tofu Sandwich"
+                aria-selected="false"
+              ></button>
+              <button
+                type="button"
+                data-index="3"
+                class="h-2 rounded-full transition-all duration-300 w-2.5 bg-light-outline-variant hover:bg-forest-primary/50"
+                aria-label="Recipe 4 of 6: Ramen Bowl with Tofu"
+                aria-selected="false"
+              ></button>
+              <button
+                type="button"
+                data-index="4"
+                class="h-2 rounded-full transition-all duration-300 w-8 bg-forest-primary"
+                aria-label="Recipe 5 of 6: Tofu Sauté"
+                aria-selected="true"
+              ></button>
+              <button
+                type="button"
+                data-index="5"
+                class="h-2 rounded-full transition-all duration-300 w-2.5 bg-light-outline-variant hover:bg-forest-primary/50"
+                aria-label="Recipe 6 of 6: Korean Braised Tofu"
+                aria-selected="false"
+              ></button>
+            </div>
+            <a
+              href="../recipes/Recipes.html"
+              class="inline-flex items-center gap-2 text-forest-primary font-semibold hover:underline"
+            >
+              Explore All Recipes
+              <span class="material-symbols-outlined text-base"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 — SIMPLE INGREDIENTS EDITORIAL -->
+      <section
+        class="py-16 md:py-24 bg-ivory-warm border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 order-2 lg:order-1 space-y-6">
+              <span
+                class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+                >Everyday Possibilities</span
+              >
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep leading-tight"
+              >
+                “Good food starts with simple ingredients.”
+              </h2>
+              <p
+                class="text-body-lg text-charcoal-warm/85 leading-relaxed max-w-xl"
+              >
+                Discover the versatility of Bevy Firm Tofu and find inspiration
+                for everyday meals, from comforting curries to quick bites.
+              </p>
+              <div class="pt-2">
+                <a
+                  href="../recipes/Recipes.html"
+                  class="inline-flex items-center gap-2 px-6 py-3 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full font-semibold text-label-lg transition-colors shadow-sm"
+                >
+                  Explore Our Recipes
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 order-1 lg:order-2">
+              <div
+                class="rounded-3xl overflow-hidden border border-light-outline-variant shadow-md bg-white bevy-photo-panel"
+              >
+                <div class="aspect-[4/3] bevy-photo-preview">
+                  <img
+                    src="../public/2.jpeg"
+                    alt="Bevy Firm Tofu with natural ingredients and simple food styling"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div
+                  class="p-4 bg-cream-soft/70 border-t border-light-outline-variant/60 text-center bevy-photo-caption"
+                >
+                  <p class="text-label-sm text-forest-deep font-medium italic">
+                    Bevy Firm Tofu · Handcrafted with pure ingredients in
+                    Hattargi
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 — WHO BEVY IS FOR (ACCURATE CONTEXTUAL PHOTOGRAPHS) -->
+      <section
+        class="py-16 md:py-24 bg-cream-soft border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <span
+              class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+              >Who Bevy Is For</span
+            >
+            <h2
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep mt-2"
+            >
+              “Your kitchen. Your shelf. Your table.”
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1: Restaurants -->
+            <div
+              class="bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm"
+            >
+              <div class="aspect-[4/3] overflow-hidden bevy-photo-tile">
+                <img
+                  src="../public/32.png"
+                  alt="Chef preparing tofu dish in a professional restaurant kitchen"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <span
+                    class="text-label-sm font-bold tracking-wider text-forest-primary uppercase"
+                    >FOR RESTAURANTS</span
+                  >
+                  <p
+                    class="text-body-md text-charcoal-warm/85 mt-3 leading-relaxed"
+                  >
+                    “A new dish, a menu staple or a fresh idea. Let&#39;s talk
+                    tofu for your kitchen.”
+                  </p>
+                </div>
+                <div class="pt-6">
+                  <a
+                    href="../enquiries/BusinessEnquiries.html?type=restaurant"
+                    class="inline-flex items-center gap-1.5 text-forest-primary font-semibold text-label-lg hover:underline"
+                  >
+                    Talk to Us About Supply
+                    <span class="material-symbols-outlined text-base"
+                      >arrow_forward</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Retailers -->
+            <div
+              class="bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm"
+            >
+              <div class="aspect-[4/3] overflow-hidden bevy-photo-tile">
+                <img
+                  src="../public/33.png"
+                  alt="Organized grocery shelves with fresh wholesome products"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <span
+                    class="text-label-sm font-bold tracking-wider text-forest-primary uppercase"
+                    >FOR RETAILERS</span
+                  >
+                  <p
+                    class="text-body-md text-charcoal-warm/85 mt-3 leading-relaxed"
+                  >
+                    “Make room for Bevy on your shelves. Start a conversation
+                    about stocking our tofu.”
+                  </p>
+                </div>
+                <div class="pt-6">
+                  <a
+                    href="../enquiries/BusinessEnquiries.html?type=retailer"
+                    class="inline-flex items-center gap-1.5 text-forest-primary font-semibold text-label-lg hover:underline"
+                  >
+                    Enquire About Stocking
+                    <span class="material-symbols-outlined text-base"
+                      >arrow_forward</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Home -->
+            <div
+              class="bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm"
+            >
+              <div class="aspect-[4/3] overflow-hidden bevy-photo-tile">
+                <img
+                  src="../public/34.png"
+                  alt="Home cook preparing fresh tofu meal at kitchen counter"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <span
+                    class="text-label-sm font-bold tracking-wider text-forest-primary uppercase"
+                    >FOR YOUR HOME</span
+                  >
+                  <p
+                    class="text-body-md text-charcoal-warm/85 mt-3 leading-relaxed"
+                  >
+                    “Bring a little Bevy to everyday cooking. Ask us about
+                    product availability near you.”
+                  </p>
+                </div>
+                <div class="pt-6">
+                  <a
+                    href="../enquiries/BusinessEnquiries.html?type=home"
+                    class="inline-flex items-center gap-1.5 text-forest-primary font-semibold text-label-lg hover:underline"
+                  >
+                    Find Your Way to Bevy
+                    <span class="material-symbols-outlined text-base"
+                      >arrow_forward</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7 — BRAND PHILOSOPHY -->
+      <section class="py-20 md:py-28 bg-forest-deep text-cream-soft">
+        <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-8">
+          <span
+            class="text-label-sm uppercase tracking-widest text-[#EED884] font-semibold"
+            >Brand Philosophy</span
+          >
+          <h2
+            class="font-headline text-display-md-mobile md:text-display-md text-white leading-tight"
+          >
+            “Good food doesn&#39;t need to be complicated.”
+          </h2>
+          <div
+            class="space-y-4 text-body-lg text-cream-soft/90 max-w-2xl mx-auto leading-relaxed"
+          >
+            <p>
+              “We believe a simple ingredient can open up a world of good food.
+              Bevy is our invitation to get curious in the kitchen, bring people
+              together and find pleasure in the everyday.”
+            </p>
+            <p class="italic text-base text-[#EED884]">
+              “From the first slice to the last shared bite, there&#39;s room to
+              make it your own.”
+            </p>
+          </div>
+          <div class="pt-4">
+            <a
+              href="../story/OurStory.html"
+              class="inline-flex items-center gap-2 px-8 py-3.5 bg-cream-soft text-forest-deep hover:bg-white rounded-full font-semibold text-label-lg transition-colors"
+            >
+              Get to Know Bevy
+              <span class="material-symbols-outlined text-base"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 — OUR STORY PREVIEW -->
+      <section
+        class="py-16 md:py-24 bg-white border-b border-light-outline-variant/60"
+      >
+        <div
+          class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+        >
+          <div class="lg:col-span-6 relative">
+            <div
+              class="relative bg-cream-soft rounded-2xl overflow-hidden border border-light-outline-variant group bevy-photo-panel"
+            >
+              <div class="bevy-photo-preview">
+                <img
+                  src="../public/23.png"
+                  alt="U K Food Industries production process preview in Hattargi"
+                  class="w-full h-80 object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-forest-deep/30 flex items-center justify-center bevy-preview-overlay"
+                >
+                  <a
+                    href="../story/OurStory.html"
+                    class="w-16 h-16 rounded-full bg-cream-soft/95 text-forest-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"
+                  >
+                    <span class="material-symbols-outlined text-3xl"
+                      >play_arrow</span
+                    >
+                  </a>
+                </div>
+              </div>
+              <div
+                class="p-3 bg-ivory-warm text-label-sm text-center text-charcoal-warm/70 bevy-photo-caption"
+              >
+                Video Preview · Hattargi, Belagavi
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <span
+              class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+              >Our Story</span
+            >
+            <h2
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep"
+            >
+              “A promise that begins with a simple thought.”
+            </h2>
+            <p class="text-body-lg text-charcoal-warm/85 leading-relaxed">
+              “Rooted in Hattargi, Belagavi, Bevy is a food brand by U K Food
+              Industries, built with a passion for quality, care and thoughtful
+              food-making.”
+            </p>
+            <div class="pt-2">
+              <a
+                href="../story/OurStory.html"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full font-semibold text-label-lg transition-colors"
+              >
+                Discover Our Story
+                <span class="material-symbols-outlined text-base"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9 — BUSINESS ENQUIRY CTA -->
+      <section
+        class="py-16 md:py-20 bg-cream-soft border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
+          <span
+            class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+            >Business Enquiry</span
+          >
+          <h2
+            class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep"
+          >
+            “Let&#39;s make something good.”
+          </h2>
+          <p
+            class="text-body-lg text-charcoal-warm/85 max-w-xl mx-auto leading-relaxed"
+          >
+            “Looking to serve Bevy, stock it or try it at home? We&#39;d love to
+            hear from you.”
+          </p>
+          <div class="pt-4">
+            <a
+              href="../enquiries/BusinessEnquiries.html"
+              class="inline-flex items-center gap-2 px-8 py-3.5 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full font-semibold text-label-lg transition-colors shadow-sm"
+            >
+              Enquire Now
+              <span class="material-symbols-outlined text-base"
+                >arrow_forward</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 10 — FOOTER -->
+    <footer
+      class="bg-forest-deep text-cream-soft border-t border-forest-primary/30 pt-16 pb-12"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-12"
+      >
+        <!-- Original Bevy Logo Image in Footer -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="p-2 bg-white/95 rounded-xl inline-block shadow-sm">
+            <img
+              src="../public/19.png"
+              alt="Bevy — A promise of goodness"
+              class="h-10 w-auto object-contain"
+            />
+          </div>
+          <p class="font-headline text-xl text-cream-soft/90 italic">
+            A promise of goodness.
+          </p>
+          <p class="text-body-md text-cream-soft/70 leading-relaxed max-w-sm">
+            A premium firm tofu brand by U K Food Industries. Dedicated to
+            simple, wholesome, versatile food crafted with care.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-2 space-y-3">
+          <h4
+            class="text-label-md font-bold uppercase tracking-wider text-[#EED884]"
+          >
+            Navigation
+          </h4>
+          <ul class="space-y-2 text-body-md text-cream-soft/80">
+            <li>
+              <a
+                href="../home/index.html"
+                class="hover:text-white transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="../product/OurProduct.html"
+                class="hover:text-white transition-colors"
+                >Our Product</a
+              >
+            </li>
+            <li>
+              <a
+                href="../recipes/Recipes.html"
+                class="hover:text-white transition-colors"
+                >Recipes</a
+              >
+            </li>
+            <li>
+              <a
+                href="../story/OurStory.html"
+                class="hover:text-white transition-colors"
+                >Our Story</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact Channels -->
+        <div class="md:col-span-3 space-y-3">
+          <h4
+            class="text-label-md font-bold uppercase tracking-wider text-[#EED884]"
+          >
+            Direct Contact
+          </h4>
+          <ul class="space-y-2.5 text-body-md text-cream-soft/80">
+            <li>
+              <a
+                href="mailto:ukfoodindustries@gmail.com"
+                class="flex items-center gap-2 hover:text-white transition-colors group"
+              >
+                <span class="material-symbols-outlined text-base text-[#EED884]"
+                  >mail</span
+                >
+                <span class="truncate">ukfoodindustries@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="tel:+917676211525"
+                class="flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-base text-[#EED884]"
+                  >call</span
+                >
+                <span>+91 76762 11525</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/917676211525"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 hover:text-emerald-300 transition-colors"
+              >
+                <svg class="w-4 h-4 fill-[#EED884]" viewBox="0 0 24 24">
+                  <path
+                    d="M12.031 2C6.516 2 2.023 6.492 2.023 12.008c0 1.802.48 3.52 1.393 5.02L2 22.023l5.12-1.344a9.98 9.98 0 0 0 4.911 1.328h.004c5.512 0 10.008-4.492 10.008-10.008 0-2.676-1.043-5.191-2.934-7.082A9.95 9.95 0 0 0 12.03 2zm5.836 14.168c-.246.691-1.426 1.324-1.969 1.383-.496.055-1.129.082-3.238-.79-2.707-1.12-4.461-3.867-4.598-4.047-.133-.18-1.094-1.457-1.094-2.781 0-1.324.695-1.977.941-2.242.246-.266.535-.332.715-.332.18 0 .36.004.515.012.168.008.39-.062.61.465.227.543.777 1.902.848 2.043.07.14.117.305.023.492-.094.188-.14.305-.281.473-.14.168-.297.375-.422.504-.14.14-.289.293-.125.574.164.281.727 1.2 1.563 1.945 1.074.961 1.98 1.258 2.262 1.398.281.141.445.117.61-.07.164-.188.703-.82 1.89-1.04.188-.047.375-.023.539.023.164.047 1.047.492 1.227.586.18.094.297.14.34.215.047.078.047.457-.199 1.148z"
+                  ></path>
+                </svg>
+                <span>WhatsApp: +91 76762 11525</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/bevy_in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 hover:text-pink-300 transition-colors"
+              >
+                <svg class="w-4 h-4 fill-[#EED884]" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  ></path>
+                </svg>
+                <span>Instagram: @bevy_in</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Production Facility & Google Maps Link -->
+        <div class="md:col-span-3 space-y-3">
+          <h4
+            class="text-label-md font-bold uppercase tracking-wider text-[#EED884]"
+          >
+            Production Facility
+          </h4>
+          <p class="text-body-md text-cream-soft/80 leading-relaxed">
+            U K Food Industries<br />
+            Hattargi, Belagavi, Karnataka, India
+          </p>
+          <div class="pt-2">
+            <a
+              href="../contact/Contact.html"
+              class="inline-flex items-center gap-1.5 text-label-md text-[#EED884] hover:underline font-semibold"
+            >
+              <span class="material-symbols-outlined text-base"
+                >location_on</span
+              >
+              View Google Maps Listing
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div
+        class="max-w-7xl mx-auto px-6 sm:px-8 mt-12 pt-8 border-t border-forest-primary/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-sm text-cream-soft/60"
+      >
+        <p>© 2026 U K Food Industries. All rights reserved. Bevy™.</p>
+        <div class="flex items-center gap-6">
+          <a href="../contact/Contact.html" class="hover:underline">Contact</a>
+          <a href="../enquiries/BusinessEnquiries.html" class="hover:underline"
+            >Business Enquiries</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile navigation toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+
+      // Recipe Carousel Engine
+      (function initRecipeCarousel() {
+        const slider = document.getElementById("recipeSlider");
+        const prevBtn = document.getElementById("prevRecipe");
+        const nextBtn = document.getElementById("nextRecipe");
+        const indicatorContainer = document.getElementById("recipeIndicators");
+        if (!slider) return;
+
+        const slides = Array.from(slider.children);
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let autoTimer = null;
+        let resumeTimer = null;
+        let isPaused = false;
+        const ROTATION_INTERVAL = 6000;
+        const RESUME_DELAY = 4000;
+
+        // Reduced motion check
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+
+        function updateIndicators(index) {
+          if (!indicatorContainer) return;
+          const dots = indicatorContainer.querySelectorAll("button");
+          dots.forEach((dot, i) => {
+            if (i === index) {
+              dot.className =
+                "h-2 rounded-full transition-all duration-300 w-8 bg-forest-primary";
+              dot.setAttribute("aria-selected", "true");
+            } else {
+              dot.className =
+                "h-2 rounded-full transition-all duration-300 w-2.5 bg-light-outline-variant hover:bg-forest-primary/50";
+              dot.setAttribute("aria-selected", "false");
+            }
+          });
+        }
+
+        function getSlideScrollLeft(index) {
+          if (!slides[index]) return 0;
+          return slides[index].offsetLeft - slider.offsetLeft;
+        }
+
+        function scrollToSlide(index, smooth = true) {
+          currentIndex = (index + totalSlides) % totalSlides;
+          const targetLeft = getSlideScrollLeft(currentIndex);
+          slider.scrollTo({
+            left: targetLeft,
+            behavior:
+              prefersReducedMotion.matches || !smooth ? "auto" : "smooth",
+          });
+          updateIndicators(currentIndex);
+        }
+
+        function nextSlide() {
+          if (currentIndex >= totalSlides - 1) {
+            scrollToSlide(0);
+          } else {
+            scrollToSlide(currentIndex + 1);
+          }
+        }
+
+        function prevSlide() {
+          if (currentIndex <= 0) {
+            scrollToSlide(totalSlides - 1);
+          } else {
+            scrollToSlide(currentIndex - 1);
+          }
+        }
+
+        function startAutoRotation() {
+          if (prefersReducedMotion.matches || isPaused) return;
+          stopAutoRotation();
+          autoTimer = setInterval(() => {
+            if (!isPaused && document.visibilityState === "visible") {
+              nextSlide();
+            }
+          }, ROTATION_INTERVAL);
+        }
+
+        function stopAutoRotation() {
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+          }
+        }
+
+        function pauseTemporarily() {
+          stopAutoRotation();
+          if (resumeTimer) clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(() => {
+            if (!isPaused && document.visibilityState === "visible") {
+              startAutoRotation();
+            }
+          }, RESUME_DELAY);
+        }
+
+        // Arrows
+        if (prevBtn) {
+          prevBtn.addEventListener("click", () => {
+            pauseTemporarily();
+            prevSlide();
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            pauseTemporarily();
+            nextSlide();
+          });
+        }
+
+        // Indicator buttons
+        if (indicatorContainer) {
+          const dots = indicatorContainer.querySelectorAll("button");
+          dots.forEach((dot, idx) => {
+            dot.addEventListener("click", () => {
+              pauseTemporarily();
+              scrollToSlide(idx);
+            });
+          });
+        }
+
+        // Hover pause on desktop
+        const carouselContainer = document.getElementById("recipes-carousel");
+        if (carouselContainer) {
+          carouselContainer.addEventListener("mouseenter", () => {
+            isPaused = true;
+            stopAutoRotation();
+          });
+          carouselContainer.addEventListener("mouseleave", () => {
+            isPaused = false;
+            startAutoRotation();
+          });
+        }
+
+        // Page visibility pause
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "hidden") {
+            stopAutoRotation();
+          } else if (!isPaused) {
+            startAutoRotation();
+          }
+        });
+
+        // Synchronize slide indicator on manual drag or scroll
+        let scrollDebounce = null;
+        slider.addEventListener("scroll", () => {
+          if (scrollDebounce) clearTimeout(scrollDebounce);
+          scrollDebounce = setTimeout(() => {
+            const currentScroll = slider.scrollLeft;
+            let closestIndex = 0;
+            let minDiff = Infinity;
+            slides.forEach((slide, idx) => {
+              const diff = Math.abs(
+                slide.offsetLeft - slider.offsetLeft - currentScroll,
+              );
+              if (diff < minDiff) {
+                minDiff = diff;
+                closestIndex = idx;
+              }
+            });
+            if (closestIndex !== currentIndex) {
+              currentIndex = closestIndex;
+              updateIndicators(currentIndex);
+            }
+          }, 80);
+        });
+
+        // Touch / swipe pause
+        slider.addEventListener(
+          "touchstart",
+          () => {
+            pauseTemporarily();
+          },
+          { passive: true },
+        );
+
+        // Start initial
+        updateIndicators(0);
+        startAutoRotation();
+
+        // Listen for reduced motion preference changes
+        if (prefersReducedMotion.addEventListener) {
+          prefersReducedMotion.addEventListener("change", (e) => {
+            if (e.matches) stopAutoRotation();
+            else startAutoRotation();
+          });
+        }
+      })();
+    </script>
+
+    <span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none"></span
+    ><span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none"></span
+    ><span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none"></span>
+  </body>
+</html>

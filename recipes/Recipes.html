@@ -1,0 +1,3657 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipes — Good Food, Your Way | Bevy Firm Tofu</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "forest-deep": "#183A2A",
+              "forest-primary": "#244B35",
+              "sage-muted": "#A6B39A",
+              "charcoal-warm": "#292A26",
+              "cream-soft": "#EFE8D8",
+              "ivory-warm": "#F8F4E9",
+              "light-primary": "#244B35",
+              "light-on-primary": "#FFFFFF",
+              "light-primary-container": "#E5ECE7",
+              "light-on-primary-container": "#183A2A",
+              "light-secondary": "#436551",
+              "light-on-secondary": "#FFFFFF",
+              "light-secondary-container": "#EFE8D8",
+              "light-on-secondary-container": "#292A26",
+              "light-surface": "#F8F4E9",
+              "light-on-surface": "#292A26",
+              "light-surface-variant": "#EFE8D8",
+              "light-on-surface-variant": "#3A3C36",
+              "light-outline": "#828F77",
+              "light-outline-variant": "#D2CABA",
+              "dark-primary": "#8DB49B",
+              "dark-on-primary": "#0A2416",
+              "dark-primary-container": "#183A2A",
+              "dark-on-primary-container": "#C8DECF",
+              "dark-secondary": "#B8C9BD",
+              "dark-on-secondary": "#1E3426",
+              "dark-secondary-container": "#2B3C30",
+              "dark-on-secondary-container": "#DDE8DF",
+              "dark-surface": "#18201B",
+              "dark-on-surface": "#EFE8D8",
+              "dark-surface-variant": "#253028",
+              "dark-on-surface-variant": "#C2CBC3",
+              "dark-outline": "#7A8A7C",
+              "dark-outline-variant": "#3E4C41",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "24px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              "gutter-2xl": "48px",
+              "section-sm": "48px",
+              "section-md": "72px",
+              "section-lg": "96px",
+              "page-margin": "24px",
+            },
+            fontFamily: {
+              display: ['"Playfair Display"', "sans-serif"],
+              headline: ['"Playfair Display"', "sans-serif"],
+              title: ['"Raleway"', "sans-serif"],
+              body: ['"Raleway"', "sans-serif"],
+              label: ['"Raleway"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "56px",
+                {
+                  lineHeight: "64px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-md": [
+                "42px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "display-md-mobile": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "36px",
+                {
+                  lineHeight: "44px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg-mobile": [
+                "26px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.2px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "28px",
+                { lineHeight: "36px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "headline-md-mobile": [
+                "22px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "title-lg": [
+                "20px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-md": [
+                "16px",
+                {
+                  lineHeight: "22px",
+                  letterSpacing: "0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "body-md": [
+                "15px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "0.25px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "250ms",
+              "surface-exit": "180ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Raleway:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+    <link rel="stylesheet" href="../styles/photo-treatment.css" />
+  </head>
+  <body
+    class="bg-ivory-warm text-charcoal-warm font-body min-h-[1024px] flex flex-col antialiased selection:bg-forest-primary selection:text-white"
+    data-stitch-vh="min-h-[1024px]===min-h-screen"
+  >
+    <!-- TOP ETHOS -->
+    <div
+      class="bg-forest-deep text-cream-soft text-label-sm py-2 px-4 text-center tracking-widest uppercase font-semibold"
+    >
+      Plant Powered · Thoughtfully Made in Hattargi, Belagavi · By U K Food
+      Industries
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-ivory-warm/95 backdrop-blur-sm border-b border-light-outline-variant/60 transition-all duration-300"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Original Bevy Logo Image -->
+        <a href="../home/index.html" class="flex items-center gap-4 group">
+          <img
+            src="../public/19.png"
+            alt="Bevy — A promise of goodness"
+            class="h-12 w-auto object-contain mix-blend-multiply"
+          />
+          <span
+            class="hidden lg:inline-block text-xs uppercase tracking-widest font-semibold text-forest-primary/70 border-l border-light-outline-variant/80 pl-4 py-1"
+          >
+            A promise of goodness
+          </span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a
+            href="../home/index.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Home</a
+          >
+          <a
+            href="../product/OurProduct.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Our Product</a
+          >
+          <a
+            href="../recipes/Recipes.html"
+            class="text-forest-primary font-semibold text-body-md border-b-2 border-forest-primary pb-0.5"
+            >Recipes</a
+          >
+          <a
+            href="../story/OurStory.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Our Story</a
+          >
+          <a
+            href="../enquiries/BusinessEnquiries.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Business Enquiries</a
+          >
+          <a
+            href="../contact/Contact.html"
+            class="text-charcoal-warm/80 hover:text-forest-primary font-medium text-body-md transition-colors"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Desktop Primary CTA & Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a
+            href="../enquiries/BusinessEnquiries.html"
+            class="inline-flex items-center justify-center px-5 py-2.5 bg-forest-primary hover:bg-forest-deep text-light-on-primary rounded-full transition-colors duration-state-change shadow-sm text-label-lg font-semibold"
+          >
+            Enquire Now
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2 rounded-lg text-forest-primary hover:bg-cream-soft focus:outline-none"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="material-symbols-outlined text-2xl">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-cream-soft border-b border-light-outline-variant px-6 py-5 space-y-3"
+      >
+        <a
+          href="../home/index.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Home</a
+        >
+        <a
+          href="../product/OurProduct.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Our Product</a
+        >
+        <a
+          href="../recipes/Recipes.html"
+          class="block font-semibold text-forest-primary py-2"
+          >Recipes</a
+        >
+        <a
+          href="../story/OurStory.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Our Story</a
+        >
+        <a
+          href="../enquiries/BusinessEnquiries.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Business Enquiries</a
+        >
+        <a
+          href="../contact/Contact.html"
+          class="block font-medium text-charcoal-warm py-2"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- PAGE HERO -->
+      <section
+        class="py-16 md:py-20 bg-cream-soft border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-4">
+          <span
+            class="text-label-sm uppercase tracking-widest text-forest-primary font-semibold"
+            >Recipe Collection</span
+          >
+          <h1
+            class="font-headline text-display-lg-mobile md:text-display-lg text-forest-deep"
+          >
+            “Good food, your way.”
+          </h1>
+          <p
+            class="text-body-lg text-charcoal-warm/85 max-w-2xl mx-auto leading-relaxed"
+          >
+            “Start with Bevy and follow your appetite. Discover simple and
+            delicious ways to bring tofu to your table.”
+          </p>
+        </div>
+      </section>
+
+      <!-- RECIPE FILTER TABS -->
+      <section
+        class="bg-ivory-warm pt-10 pb-4 border-b border-light-outline-variant/60"
+      >
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div
+              class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none"
+              id="recipeFilterTabs"
+              role="tablist"
+            >
+              <button
+                type="button"
+                onclick="filterRecipes(&#39;all&#39;, this)"
+                class="recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-forest-primary text-white shadow-2xs"
+                data-filter="all"
+              >
+                All Recipes (14)
+              </button>
+              <button
+                type="button"
+                onclick="filterRecipes(&#39;curry&#39;, this)"
+                class="recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-cream-soft text-forest-primary hover:bg-forest-primary/10"
+                data-filter="curry"
+              >
+                Curries &amp; Gravies
+              </button>
+              <button
+                type="button"
+                onclick="filterRecipes(&#39;tandoor&#39;, this)"
+                class="recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-cream-soft text-forest-primary hover:bg-forest-primary/10"
+                data-filter="tandoor"
+              >
+                Tandoori &amp; Skewers
+              </button>
+              <button
+                type="button"
+                onclick="filterRecipes(&#39;stirfry&#39;, this)"
+                class="recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-cream-soft text-forest-primary hover:bg-forest-primary/10"
+                data-filter="stirfry"
+              >
+                Stir-Fries &amp; Sauté
+              </button>
+              <button
+                type="button"
+                onclick="filterRecipes(&#39;everyday&#39;, this)"
+                class="recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-cream-soft text-forest-primary hover:bg-forest-primary/10"
+                data-filter="everyday"
+              >
+                Everyday Quick Bites
+              </button>
+            </div>
+            <span
+              class="text-label-sm text-charcoal-warm/70 italic hidden sm:inline"
+              >14 Thoughtful Preparations</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- RECIPES GRID (14 RECIPES) -->
+      <section class="py-16 md:py-24 bg-ivory-warm">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- RECIPE CARD 1: Tofu Manchurian -->
+            <article
+              id="recipe-manchurian"
+              data-category="stirfry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/25.png"
+                    alt="Tofu Manchurian"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Manchurian
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Let the sauce do the talking.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 35 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-manchurian&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 2: Palak Tofu -->
+            <article
+              id="recipe-palak"
+              data-category="curry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/26.png"
+                    alt="Palak Tofu"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Palak Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Fold into a fragrant curry.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 35 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-palak&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 3: Tofu Sandwich -->
+            <article
+              id="recipe-sandwich"
+              data-category="everyday"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/27.png"
+                    alt="Tofu Sandwich"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >2 Sandwiches</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Sandwich
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “A fresh perspective.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 20 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Makes 2</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-sandwich&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 4: Ramen Bowl with Tofu -->
+            <article
+              id="recipe-ramen"
+              data-category="everyday"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/28.png"
+                    alt="Ramen Bowl with Tofu"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 2</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Ramen Bowl with Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Bring tofu, noodles and seasonal vegetables to the table.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 30 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 2</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-ramen&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 5: Tofu Sauté -->
+            <article
+              id="recipe-saute"
+              data-category="stirfry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/29.png"
+                    alt="Tofu Sauté"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 2–3</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Sauté
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “A bright dressing and a little crunch.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 20 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 2–3</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-saute&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 6: Korean Braised Tofu -->
+            <article
+              id="recipe-braised"
+              data-category="curry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/30.png"
+                    alt="Korean Braised Tofu (Dubu Jorim)"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Korean Braised Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “A delicate texture that brings a gentle bite to the plate.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 25 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-braised&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 7: Tofu Tikka Masala -->
+            <article
+              id="recipe-tikka-masala"
+              data-category="curry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/36.png"
+                    alt="Tofu Tikka Masala"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Tikka Masala
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Charred spiced tofu in a velvety spiced tomato gravy.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 40 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-tikka-masala&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 8: Tofu Bhurji -->
+            <article
+              id="recipe-tofu-bhurji"
+              data-category="everyday"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/37.png"
+                    alt="Tofu Bhurji"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 2–3</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Bhurji
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Warmly spiced scrambled tofu with tomatoes and coriander.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 20 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 2–3</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-tofu-bhurji&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 9: Tofu Butter Masala -->
+            <article
+              id="recipe-butter-masala"
+              data-category="curry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/38.png"
+                    alt="Tofu Butter Masala"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Butter Masala
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Rich, creamy tomato gravy scented with fenugreek.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 35 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-butter-masala&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 10: Tofu Tikka Biryani -->
+            <article
+              id="recipe-tikka-biryani"
+              data-category="curry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/39.png"
+                    alt="Tofu Tikka Biryani"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Tikka Biryani
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Layered aromatic basmati rice with spiced tandoori tofu.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 50 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-tikka-biryani&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 11: Chilli Tofu -->
+            <article
+              id="recipe-chilli-tofu"
+              data-category="stirfry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/40.png"
+                    alt="Chilli Tofu"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 2–3</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Chilli Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Crisp tofu tossed with crunchy peppers, chillies and soy.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 25 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 2–3</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-chilli-tofu&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 12: Tofu Tikka Skewers -->
+            <article
+              id="recipe-tikka-skewers"
+              data-category="tandoor"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/41.png"
+                    alt="Tofu Tikka Skewers"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Tikka Skewers
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Smoky oven-grilled or pan-charred tofu skewers with mint
+                    chutney.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 30 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-tikka-skewers&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 13: Tofu Bell Pepper Masala -->
+            <article
+              id="recipe-bell-pepper-masala"
+              data-category="stirfry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/42.png"
+                    alt="Tofu Bell Pepper Masala"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Tofu Bell Pepper Masala
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Vibrant semi-dry kadai masala with colourful bell peppers.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 25 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-bell-pepper-masala&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+
+            <!-- RECIPE CARD 14: Pumpkin Curry with Tofu -->
+            <article
+              id="recipe-pumpkin-curry"
+              data-category="curry"
+              class="recipe-card bg-white rounded-2xl overflow-hidden border border-light-outline-variant flex flex-col justify-between shadow-sm hover:border-forest-primary/40 transition-all group"
+            >
+              <div>
+                <div
+                  class="aspect-[4/3] bg-light-surface overflow-hidden relative bevy-photo-tile"
+                >
+                  <img
+                    src="../public/43.png"
+                    alt="Pumpkin Curry with Tofu"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span
+                    class="absolute top-3 right-3 bg-white/90 text-forest-primary text-label-sm px-3 py-1 rounded-full font-semibold"
+                    >Serves 3–4</span
+                  >
+                </div>
+                <div class="p-6">
+                  <h3 class="font-headline text-headline-md text-forest-deep">
+                    Pumpkin Curry with Tofu
+                  </h3>
+                  <p class="text-body-md text-charcoal-warm/80 italic mt-1">
+                    “Mellow pumpkin and golden tofu simmered in creamy coconut
+                    milk.”
+                  </p>
+                  <div
+                    class="mt-4 flex items-center gap-4 text-label-sm text-charcoal-warm/70"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >timer</span
+                      >
+                      About 35 mins</span
+                    >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >group</span
+                      >
+                      Serves 3–4</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 pt-0 border-t border-light-outline-variant/60">
+                <button
+                  onclick="openRecipeModal(&#39;modal-pumpkin-curry&#39;)"
+                  type="button"
+                  class="w-full py-3 bg-cream-soft hover:bg-forest-primary text-forest-primary hover:text-white rounded-full font-semibold text-label-lg transition-colors flex items-center justify-center gap-1.5"
+                >
+                  View Full Recipe
+                  <span class="material-symbols-outlined text-base"
+                    >arrow_forward</span
+                  >
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECIPE MODALS (ACCURATE INGREDIENTS AND INSTRUCTIONS) -->
+      <!-- MODAL 1: TOFU MANCHURIAN -->
+      <div
+        id="modal-manchurian"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/25.png"
+              alt="Tofu Manchurian"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-manchurian&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Indo-Chinese</span> · <span>Serves 3–4</span> ·
+                <span>About 35 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Manchurian
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Let the sauce do the talking.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <div>
+                  <p
+                    class="text-label-sm font-bold text-forest-deep uppercase tracking-wider mb-2"
+                  >
+                    For the tofu:
+                  </p>
+                  <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                    <li>• 400 g firm tofu, pressed and cut into cubes</li>
+                    <li>• 3 tbsp cornflour</li>
+                    <li>• 2 tbsp plain flour</li>
+                    <li>• ½ tsp salt</li>
+                    <li>• ¼ tsp black pepper</li>
+                    <li>• 3–4 tbsp water</li>
+                    <li>• Oil, for shallow-frying</li>
+                  </ul>
+                </div>
+                <div class="pt-3 border-t border-light-outline-variant">
+                  <p
+                    class="text-label-sm font-bold text-forest-deep uppercase tracking-wider mb-2"
+                  >
+                    For the sauce:
+                  </p>
+                  <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                    <li>• 1 tbsp oil</li>
+                    <li>• 1 tbsp finely chopped garlic</li>
+                    <li>• 1 tsp finely chopped ginger</li>
+                    <li>• 1 small onion, diced</li>
+                    <li>• 1 small capsicum, diced</li>
+                    <li>• 2 tbsp soy sauce</li>
+                    <li>• 1 tbsp tomato ketchup</li>
+                    <li>• 1 tbsp chilli sauce, or to taste</li>
+                    <li>• 1 tsp vinegar</li>
+                    <li>• ½ tsp sugar</li>
+                    <li>• ½ cup water</li>
+                    <li>• 1 tsp cornflour mixed with 2 tbsp water</li>
+                    <li>• Sliced spring onion, to finish</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-4 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Coat the tofu:</strong>
+                      Mix cornflour, plain flour, salt, pepper, and enough water
+                      to make a thick coating batter. Toss the tofu cubes in it.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Crisp the tofu:</strong>
+                      Shallow-fry in a thin layer of hot oil, turning until
+                      golden on several sides. Drain on a paper towel.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Make the sauce:</strong>
+                      Heat 1 tbsp oil in a pan. Add garlic and ginger and stir
+                      for 30 seconds. Add onion and capsicum; cook for 2 minutes
+                      so they stay a little crisp.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Season:</strong> Stir in
+                      soy sauce, ketchup, chilli sauce, vinegar, sugar, and
+                      water. Bring to a simmer.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >5</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Thicken:</strong> Stir in
+                      the cornflour slurry and cook until glossy. Add the tofu
+                      and toss to coat.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >6</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Serve:</strong> Top with
+                      spring onion and serve hot with fried rice or noodles.
+                    </p>
+                  </li>
+                </ol>
+
+                <div
+                  class="p-4 bg-cream-soft rounded-xl border border-light-outline-variant flex items-start gap-3 text-body-md text-forest-deep"
+                >
+                  <span class="material-symbols-outlined text-forest-primary"
+                    >lightbulb</span
+                  >
+                  <p>
+                    <strong>Tip:</strong> “For crispier tofu, add it to the
+                    sauce just before serving.”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-manchurian&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 2: PALAK TOFU -->
+      <div
+        id="modal-palak"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/26.png"
+              alt="Palak Tofu"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-palak&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Comfort Curry</span> · <span>Serves 3–4</span> ·
+                <span>About 35 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Palak Tofu
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Fold into a fragrant curry.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 400 g firm tofu, pressed and cubed</li>
+                  <li>• 300–350 g spinach</li>
+                  <li>• 2 tbsp oil or ghee</li>
+                  <li>• 1 tsp cumin seeds</li>
+                  <li>• 1 medium onion, finely chopped</li>
+                  <li>• 1 tbsp grated ginger</li>
+                  <li>• 3 garlic cloves, minced</li>
+                  <li>• 1 green chilli, chopped (optional)</li>
+                  <li>• 2 medium tomatoes, chopped, or ½ cup tomato purée</li>
+                  <li>• ½ tsp turmeric</li>
+                  <li>• 1 tsp ground coriander</li>
+                  <li>• ½ tsp ground cumin</li>
+                  <li>• ¼ tsp garam masala</li>
+                  <li>• ¼ cup water, plus more as needed</li>
+                  <li>• 2 tbsp cream or coconut milk (optional)</li>
+                  <li>• Salt, to taste</li>
+                  <li>• 1 tsp lemon juice (optional)</li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-4 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep"
+                        >Cook the spinach:</strong
+                      >
+                      Bring a pot of water to a boil. Add spinach for 1–2
+                      minutes, then transfer it to cold water. Drain and blend
+                      to a smooth purée. You can skip blanching and wilt the
+                      spinach directly in a pan if you prefer.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Brown the tofu:</strong>
+                      Heat 1 tbsp oil in a pan and cook the tofu until golden on
+                      a few sides. Set aside.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Make the masala:</strong>
+                      Add the remaining oil. Toast the cumin seeds for a few
+                      seconds, then add onion and cook until soft and golden.
+                      Stir in ginger, garlic, and green chilli; cook for 30
+                      seconds.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep"
+                        >Add spices and tomato:</strong
+                      >
+                      Mix in turmeric, coriander, and ground cumin. Add tomatoes
+                      and salt; cook until soft and saucy, about 5–7 minutes.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >5</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Simmer:</strong> Stir in
+                      the spinach purée and water. Simmer gently for 5 minutes.
+                      Add the tofu and cook another 3–4 minutes.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >6</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Finish:</strong> Stir in
+                      garam masala and cream or coconut milk, if using. Add
+                      lemon juice to taste and serve with rice or roti.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-palak&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 3: TOFU SANDWICH -->
+      <div
+        id="modal-sandwich"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/27.png"
+              alt="Tofu Sandwich"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-sandwich&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Quick Meal</span> · <span>Makes 2 sandwiches</span> ·
+                <span>About 20 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Sandwich
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “A fresh perspective.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 200 g firm tofu, patted dry</li>
+                  <li>• 4 slices bread</li>
+                  <li>• 1 tbsp oil</li>
+                  <li>• ½ tsp paprika</li>
+                  <li>• ¼ tsp garlic powder</li>
+                  <li>• Salt and black pepper</li>
+                  <li>• 2 tbsp mayonnaise or hummus</li>
+                  <li>• 1 tsp mustard (optional)</li>
+                  <li>• Lettuce leaves</li>
+                  <li>• 1 small tomato, sliced</li>
+                  <li>• ¼ cucumber, sliced</li>
+                  <li>• ¼ avocado, sliced (optional)</li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-4 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      Slice the tofu into 4 thin slabs. Pat dry and season with
+                      paprika, garlic powder, salt, and pepper.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      Heat oil in a pan over medium heat. Cook tofu for 3–4
+                      minutes per side, until golden.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      Toast the bread if you like. Spread mayonnaise or hummus
+                      on each slice; add mustard if using.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      Layer tofu, lettuce, tomato, cucumber, and avocado between
+                      the slices.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >5</span
+                    >
+                    <p>Cut in half and serve.</p>
+                  </li>
+                </ol>
+
+                <div
+                  class="p-4 bg-cream-soft rounded-xl border border-light-outline-variant flex items-start gap-3 text-body-md text-forest-deep"
+                >
+                  <span class="material-symbols-outlined text-forest-primary"
+                    >lightbulb</span
+                  >
+                  <p>
+                    <strong>Tip:</strong> “For a punchier filling, toss the
+                    cooked tofu with a little soy sauce and lemon juice before
+                    assembling.”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-sandwich&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 4: RAMEN BOWL WITH TOFU -->
+      <div
+        id="modal-ramen"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/28.png"
+              alt="Ramen Bowl with Tofu"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-ramen&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Warm Broth</span> · <span>Serves 2</span> ·
+                <span>About 30 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Ramen Bowl with Tofu
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Bring tofu, noodles and seasonal vegetables to the table.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 200 g firm tofu, pressed and cubed</li>
+                  <li>• 2 portions ramen noodles</li>
+                  <li>• 1 tbsp neutral oil</li>
+                  <li>• 1 tbsp soy sauce</li>
+                  <li>• 1 tsp sesame oil</li>
+                  <li>• 2 garlic cloves, minced</li>
+                  <li>• 1 tsp grated ginger</li>
+                  <li>• 4 cups vegetable broth</li>
+                  <li>• 1 tbsp miso paste (optional)</li>
+                  <li>• 1 tsp chilli paste or chilli oil (optional)</li>
+                  <li>• 1 cup sliced mushrooms</li>
+                  <li>• 1 cup baby spinach or bok choy</li>
+                  <li>• 1 carrot, thinly sliced</li>
+                  <li>• 2 spring onions, sliced</li>
+                  <li>• Sesame seeds, to garnish</li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-4 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Crisp the tofu:</strong>
+                      Toss tofu with soy sauce. Heat neutral oil in a pan and
+                      cook tofu, turning occasionally, until golden on several
+                      sides. Set aside.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Make the broth:</strong>
+                      In a pot, warm sesame oil over medium heat. Add garlic and
+                      ginger; stir for 30 seconds. Add broth and mushrooms, then
+                      simmer for 5–7 minutes. Stir in miso and chilli paste, if
+                      using.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep"
+                        >Cook the noodles:</strong
+                      >
+                      Prepare the ramen noodles according to the packet
+                      directions. Drain.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep"
+                        >Add the vegetables:</strong
+                      >
+                      Stir spinach or bok choy and carrot into the broth. Simmer
+                      for 1–2 minutes, until just tender.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >5</span
+                    >
+                    <p>
+                      <strong class="text-forest-deep">Assemble:</strong> Divide
+                      noodles between bowls. Ladle over broth and vegetables,
+                      then top with tofu, spring onions, and sesame seeds. Add
+                      extra soy sauce or chilli oil to taste.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-ramen&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 5: TOFU SAUTÉ -->
+      <div
+        id="modal-saute"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/29.png"
+              alt="Tofu Sauté"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-saute&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Crisp &amp; Bright</span> · <span>Serves 2–3</span> ·
+                <span>About 20 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Sauté
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “A bright dressing and a little crunch.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 400 g firm tofu, pressed and cut into cubes</li>
+                  <li>• 1 tbsp oil</li>
+                  <li>• 1 small onion, sliced</li>
+                  <li>• 1 bell pepper, sliced</li>
+                  <li>• 1 cup broccoli florets or snap peas</li>
+                  <li>• 2 garlic cloves, minced</li>
+                  <li>• 1 tsp grated ginger</li>
+                  <li>• 2 tbsp soy sauce</li>
+                  <li>• 1 tbsp lemon juice or rice vinegar</li>
+                  <li>• ½ tsp chilli flakes (optional)</li>
+                  <li>• Black pepper, to taste</li>
+                  <li>
+                    • 1 tsp sesame seeds or sliced spring onion, for topping
+                  </li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-4 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      Pat the tofu dry. Heat the oil in a large pan over
+                      medium-high heat. Add tofu and sauté for 6–8 minutes,
+                      turning occasionally, until golden. Transfer to a plate.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      Add onion, bell pepper, and broccoli to the pan. Sauté for
+                      4–5 minutes, until tender-crisp. Add a splash of water if
+                      the pan gets dry.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>Stir in garlic and ginger; cook for 30 seconds.</p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      Return the tofu to the pan. Add soy sauce, lemon juice or
+                      vinegar, chilli flakes, and black pepper. Toss for 1–2
+                      minutes until coated and heated through.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >5</span
+                    >
+                    <p>
+                      Top with sesame seeds or spring onion. Serve with rice,
+                      noodles, or on its own.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-saute&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 6: KOREAN BRAISED TOFU (DUBU JORIM) -->
+      <div
+        id="modal-braised"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/30.png"
+              alt="Korean Braised Tofu (Dubu Jorim)"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-braised&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Korean Classic</span> · <span>Serves 3–4</span> ·
+                <span>About 25 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Korean Braised Tofu (Dubu Jorim)
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “A delicate texture that brings a gentle bite to the plate.”
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>
+                    • 400 g firm tofu, drained and cut into 1 cm-thick slices
+                  </li>
+                  <li>• 1 tbsp neutral oil</li>
+                  <li>• 2 spring onions, finely sliced</li>
+                  <li>• 2 garlic cloves, minced</li>
+                  <li>• 1 tbsp soy sauce</li>
+                  <li>
+                    • 1 tbsp gochugaru (Korean chilli flakes), or to taste
+                  </li>
+                  <li>• 1 tsp sugar</li>
+                  <li>• 1 tsp sesame oil</li>
+                  <li>• ½ cup water</li>
+                  <li>• 1 tsp toasted sesame seeds</li>
+                </ul>
+              </div>
+
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-4 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      Pat the tofu dry. Heat the neutral oil in a wide pan over
+                      medium heat. Brown the tofu for 3–4 minutes per side.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      Mix the spring onions, garlic, soy sauce, gochugaru,
+                      sugar, sesame oil, and water.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      Pour the sauce over the tofu. Simmer uncovered for 6–8
+                      minutes, spooning sauce over the slices and turning them
+                      once, until the sauce reduces.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>Sprinkle with sesame seeds and serve with rice.</p>
+                  </li>
+                </ol>
+
+                <div
+                  class="p-4 bg-cream-soft rounded-xl border border-light-outline-variant flex items-start gap-3 text-body-md text-forest-deep"
+                >
+                  <span class="material-symbols-outlined text-forest-primary"
+                    >lightbulb</span
+                  >
+                  <p>
+                    <strong>Tip:</strong> “Adjust the gochugaru to taste; it can
+                    be quite spicy.”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-braised&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 7: TOFU TIKKA MASALA -->
+      <div
+        id="modal-tikka-masala"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/36.png"
+              alt="Tofu Tikka Masala"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-tikka-masala&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Curries &amp; Gravies</span> · <span>Serves 3–4</span> ·
+                <span>About 40 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Tikka Masala
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Charred spiced tofu in a velvety spiced tomato gravy.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <p
+                  class="text-label-sm font-bold text-forest-deep uppercase tracking-wider"
+                >
+                  Tofu Marinade:
+                </p>
+                <ul class="space-y-1 text-body-md text-charcoal-warm/90">
+                  <li>• 400g firm tofu, pressed and cubed</li>
+                  <li>• 3 tbsp thick curd / yogurt (or plant yogurt)</li>
+                  <li>• 1 tbsp ginger-garlic paste</li>
+                  <li>• 1 tsp Kashmiri red chilli powder</li>
+                  <li>• ½ tsp turmeric &amp; ½ tsp garam masala</li>
+                  <li>• 1 tsp crushed kasuri methi &amp; 1 tsp lemon juice</li>
+                  <li>• Salt to taste, 1 tbsp mustard or vegetable oil</li>
+                </ul>
+                <p
+                  class="text-label-sm font-bold text-forest-deep uppercase tracking-wider pt-2 border-t border-light-outline-variant"
+                >
+                  Makhani Gravy:
+                </p>
+                <ul class="space-y-1 text-body-md text-charcoal-warm/90">
+                  <li>• 2 tbsp oil or ghee &amp; 1 tsp cumin seeds</li>
+                  <li>• 1 large onion, finely chopped</li>
+                  <li>• 1 cup tomato purée (from ripe tomatoes)</li>
+                  <li>• 1 tsp coriander powder &amp; ½ tsp cumin powder</li>
+                  <li>• 3 tbsp cream or cashew cream</li>
+                  <li>• Fresh coriander leaves for garnish</li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Marinate:</strong> Whisk yogurt with marinade
+                      spices, ginger-garlic paste and oil. Gently coat tofu
+                      cubes; rest 15 minutes.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Pan-sear:</strong> Heat 1 tbsp oil in a flat pan
+                      and sear tofu cubes for 6–8 minutes until charred around
+                      edges. Set aside.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Build gravy:</strong> Sauté cumin seeds and
+                      chopped onions until deep golden. Add ginger-garlic and
+                      cook 1 minute.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Simmer:</strong> Stir in tomato purée, coriander
+                      and cumin powder. Cook covered for 8–10 minutes until oil
+                      separates.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >5</span
+                    >
+                    <p>
+                      <strong>Combine:</strong> Add ¼ cup warm water and charred
+                      tofu. Simmer 4 minutes; swirl in cream and kasuri methi.
+                      Serve with naan or jeera rice.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-tikka-masala&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 8: TOFU BHURJI -->
+      <div
+        id="modal-tofu-bhurji"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/37.png"
+              alt="Tofu Bhurji"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-tofu-bhurji&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Everyday Quick Bites</span> · <span>Serves 2–3</span> ·
+                <span>About 20 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Bhurji
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Warmly spiced scrambled tofu with tomatoes and coriander.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 350g firm tofu, crumbled lightly by hand</li>
+                  <li>• 2 tbsp oil or butter</li>
+                  <li>• 1 tsp cumin seeds</li>
+                  <li>• 1 medium onion, finely chopped</li>
+                  <li>• 2 green chillies, slit</li>
+                  <li>• 1 tbsp ginger-garlic minced</li>
+                  <li>• 2 medium ripe tomatoes, chopped</li>
+                  <li>• ½ tsp turmeric powder &amp; 1 tsp coriander powder</li>
+                  <li>
+                    • ½ tsp red chilli powder &amp; ¼ tsp pav bhaji masala
+                    (optional)
+                  </li>
+                  <li>• Salt to taste &amp; fresh lemon juice</li>
+                  <li>
+                    • Chopped coriander &amp; butter-toasted pav or parathas
+                  </li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Sauté aromatics:</strong> Heat oil in a pan;
+                      crackle cumin seeds. Add onions and green chillies; sauté
+                      until translucent.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Add masala:</strong> Stir in ginger and garlic for
+                      30 seconds. Add tomatoes, turmeric, coriander and chilli
+                      powder. Cook until soft and pulpy.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Toss tofu:</strong> Add the crumbled tofu and
+                      salt. Toss gently over medium heat for 4–5 minutes so the
+                      tofu absorbs the masala without drying out.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Finish:</strong> Squeeze fresh lemon juice,
+                      scatter abundant fresh coriander, and serve hot with
+                      toasted pav or roti.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-tofu-bhurji&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 9: TOFU BUTTER MASALA -->
+      <div
+        id="modal-butter-masala"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/38.png"
+              alt="Tofu Butter Masala"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-butter-masala&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Curries &amp; Gravies</span> · <span>Serves 3–4</span> ·
+                <span>About 35 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Butter Masala
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Rich, creamy tomato gravy scented with fenugreek.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 400g firm tofu, cut into cubes</li>
+                  <li>• 2 tbsp butter &amp; 1 tbsp oil</li>
+                  <li>• 1 bay leaf, 2 green cardamoms, 1-inch cinnamon</li>
+                  <li>• 1 large onion &amp; 1 tbsp ginger-garlic paste</li>
+                  <li>• 4 medium tomatoes, blanched and puréed</li>
+                  <li>• 10–12 soaked cashews, blended smooth</li>
+                  <li>
+                    • 1 tsp Kashmiri chilli powder &amp; ½ tsp garam masala
+                  </li>
+                  <li>• 1 tsp crushed kasuri methi &amp; ½ tsp sugar</li>
+                  <li>• 2 tbsp fresh cream &amp; salt to taste</li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Pan-sear tofu:</strong> Lightly sear tofu cubes in
+                      1 tsp butter for 3–4 minutes so they stay tender. Transfer
+                      to warm water with a pinch of salt.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Aromatic base:</strong> Melt remaining butter and
+                      oil with whole spices. Sauté onions and ginger-garlic
+                      paste until golden.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Tomato &amp; cashew velvet:</strong> Add tomato
+                      purée and Kashmiri chilli powder; simmer covered 8
+                      minutes. Whisk in the cashew paste and ½ cup warm water;
+                      cook until glossy and fragrant.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Simmer and finish:</strong> Drain and add tofu
+                      cubes. Season with garam masala, sugar, crushed kasuri
+                      methi and cream. Simmer 3 minutes and serve with warm
+                      rotis.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-butter-masala&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 10: TOFU TIKKA BIRYANI -->
+      <div
+        id="modal-tikka-biryani"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/39.png"
+              alt="Tofu Tikka Biryani"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-tikka-biryani&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Curries &amp; Gravies</span> · <span>Serves 4</span> ·
+                <span>About 50 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Tikka Biryani
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Layered aromatic basmati rice with spiced tandoori tofu.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>
+                    • 400g firm tofu, marinated in tikka spices &amp; seared
+                  </li>
+                  <li>• 1.5 cups aged long-grain basmati rice</li>
+                  <li>
+                    • Whole biryani spices (shahi jeera, star anise, cardamom,
+                    bay leaf)
+                  </li>
+                  <li>
+                    • 2 large onions, thinly sliced &amp; fried golden (birista)
+                  </li>
+                  <li>• ½ cup yogurt whisked with biryani masala</li>
+                  <li>• Fresh mint &amp; coriander leaves, chopped</li>
+                  <li>• Saffron soaked in 3 tbsp warm milk</li>
+                  <li>• 2 tbsp ghee &amp; salt to taste</li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Par-boil rice:</strong> Cook soaked basmati rice
+                      in salted water with whole spices until 75% done. Drain
+                      well.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Biryani gravy base:</strong> In a heavy pot, warm
+                      spiced yogurt gravy with half the fried onions, mint, and
+                      seared tofu tikka cubes.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Layering:</strong> Spread the par-boiled rice
+                      evenly over the tofu masala. Top with fried onions, fresh
+                      mint, coriander, saffron milk, and dots of ghee.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Dum cooking:</strong> Seal the pot tightly with
+                      lid and foil. Cook on low heat (dum) for 15 minutes. Rest
+                      10 minutes before gently fluffing.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-tikka-biryani&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 11: CHILLI TOFU -->
+      <div
+        id="modal-chilli-tofu"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/40.png"
+              alt="Chilli Tofu"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-chilli-tofu&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Stir-Fries &amp; Sauté</span> · <span>Serves 2–3</span> ·
+                <span>About 25 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Chilli Tofu
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Crisp tofu tossed with crunchy peppers, chillies and soy.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 400g firm tofu, cut into bite-sized cubes</li>
+                  <li>• 2.5 tbsp cornflour &amp; ½ tsp cracked pepper</li>
+                  <li>• 2 tbsp oil for pan-crisping</li>
+                  <li>• 1 tbsp minced garlic &amp; 1 tsp minced ginger</li>
+                  <li>• 2 green chillies, sliced diagonally</li>
+                  <li>• 1 medium onion &amp; 1 bell pepper, cut into cubes</li>
+                  <li>• 2 tbsp dark soy sauce &amp; 1 tbsp chilli sauce</li>
+                  <li>• 1 tsp vinegar &amp; ½ tsp sugar</li>
+                  <li>• 1 tbsp cornflour slurry &amp; spring onions</li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Dust &amp; crisp:</strong> Dust tofu cubes in
+                      cornflour and pepper. Shallow-fry or pan-sear until evenly
+                      golden and crisp. Drain.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Wok sear:</strong> Heat 1 tbsp oil on high flame;
+                      flash-fry garlic, ginger and green chillies for 20
+                      seconds. Add onion and bell pepper cubes, tossing for 2
+                      minutes to keep them crunchy.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Glaze:</strong> Pour in soy sauce, chilli sauce,
+                      vinegar and sugar. Add 2 tbsp water and cornflour slurry,
+                      stirring until the sauce turns glossy.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Toss &amp; serve:</strong> Add the crispy tofu
+                      cubes and toss vigorously for 1 minute so every piece is
+                      coated. Garnish with chopped spring onion greens.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-chilli-tofu&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 12: TOFU TIKKA SKEWERS -->
+      <div
+        id="modal-tikka-skewers"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/41.png"
+              alt="Tofu Tikka Skewers"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-tikka-skewers&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Tandoori &amp; Skewers</span> · <span>Serves 3–4</span> ·
+                <span>About 30 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Tikka Skewers
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Smoky oven-grilled or pan-charred tofu skewers with mint
+                chutney.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 400g firm tofu, cut into large 1.5-inch cubes</li>
+                  <li>
+                    • 1 large red onion &amp; 1 green capsicum, cut into squares
+                  </li>
+                  <li>• 4 tbsp hung curd / Greek yogurt</li>
+                  <li>• 1 tbsp roasted gram flour (besan)</li>
+                  <li>• 1 tbsp ginger-garlic paste</li>
+                  <li>• 1 tsp Kashmiri red chilli &amp; ½ tsp chaat masala</li>
+                  <li>• 1 tsp crushed kasuri methi &amp; 1 tbsp mustard oil</li>
+                  <li>• Lemon wedges, wooden skewers soaked in water</li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Marinade:</strong> Whisk hung curd, roasted besan,
+                      mustard oil, ginger-garlic paste and spices into a thick
+                      aromatic paste.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Thread skewers:</strong> Coat tofu cubes, onion
+                      squares and capsicum in the marinade. Thread alternately
+                      onto soaked skewers.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Grill or char:</strong> Bake at 220°C (425°F) for
+                      15 minutes, or grill on a hot stovetop grill pan brushed
+                      with oil, turning until charred on all sides.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Serve:</strong> Dust with chaat masala, squeeze
+                      fresh lemon juice, and serve alongside fresh mint and
+                      coriander chutney.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-tikka-skewers&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 13: TOFU BELL PEPPER MASALA -->
+      <div
+        id="modal-bell-pepper-masala"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/42.png"
+              alt="Tofu Bell Pepper Masala"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-bell-pepper-masala&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Stir-Fries &amp; Sauté</span> · <span>Serves 3</span> ·
+                <span>About 25 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Tofu Bell Pepper Masala
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Vibrant semi-dry kadai masala with colourful bell peppers.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 350g firm tofu, cut into cubes</li>
+                  <li>
+                    • 2 cups mixed bell peppers (red, yellow, green), diced
+                  </li>
+                  <li>• 1 medium onion &amp; 2 ripe tomatoes, chopped</li>
+                  <li>
+                    • 1 tbsp freshly roasted &amp; crushed kadai masala
+                    (coriander seeds, fennel, dry red chilli)
+                  </li>
+                  <li>• 1 tbsp ginger-garlic paste &amp; ½ tsp turmeric</li>
+                  <li>• 2 tbsp oil &amp; salt to taste</li>
+                  <li>• Fresh coriander &amp; ginger juliennes</li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Kadai spices:</strong> Coarsely crush roasted
+                      coriander seeds and dry red chillies in a mortar.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Masala base:</strong> Heat oil; cook onions and
+                      ginger-garlic paste until lightly browned. Add tomatoes
+                      and turmeric; cook until mushy.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Add peppers &amp; tofu:</strong> Stir in the bell
+                      pepper cubes and freshly crushed kadai spice. Sauté 3
+                      minutes so peppers retain their snap.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Finish:</strong> Gently fold in the firm tofu
+                      cubes. Cook covered for 4 minutes so the spices infuse.
+                      Garnish with ginger juliennes and fresh coriander.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-bell-pepper-masala&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL 14: PUMPKIN CURRY WITH TOFU -->
+      <div
+        id="modal-pumpkin-curry"
+        class="fixed inset-0 z-50 hidden bg-charcoal-warm/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 md:p-10"
+      >
+        <div
+          class="max-w-4xl mx-auto bg-ivory-warm rounded-3xl overflow-hidden border border-light-outline-variant shadow-2xl"
+        >
+          <div
+            class="relative aspect-[16/9] md:aspect-[21/9] bg-forest-deep overflow-hidden bevy-photo-modal"
+          >
+            <img
+              src="../public/43.png"
+              alt="Pumpkin Curry with Tofu"
+              class="w-full h-full object-cover"
+            />
+            <button
+              onclick="closeRecipeModal(&#39;modal-pumpkin-curry&#39;)"
+              type="button"
+              class="absolute top-4 right-4 w-10 h-10 rounded-full bg-ivory-warm/90 text-charcoal-warm hover:bg-white flex items-center justify-center shadow"
+              aria-label="Close modal"
+            >
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <div class="p-6 md:p-10 space-y-8">
+            <div>
+              <div
+                class="flex items-center gap-3 text-label-md text-forest-primary font-semibold"
+              >
+                <span>Curries &amp; Gravies</span> · <span>Serves 3–4</span> ·
+                <span>About 35 minutes</span>
+              </div>
+              <h2
+                class="font-headline text-display-md-mobile md:text-headline-lg text-forest-deep mt-2"
+              >
+                Pumpkin Curry with Tofu
+              </h2>
+              <p class="text-body-lg text-charcoal-warm/80 italic mt-1">
+                “Mellow pumpkin and golden tofu simmered in creamy coconut
+                milk.”
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div
+                class="md:col-span-5 bg-white p-6 rounded-2xl border border-light-outline-variant space-y-4"
+              >
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Ingredients
+                </h3>
+                <ul class="space-y-1.5 text-body-md text-charcoal-warm/90">
+                  <li>• 400g firm tofu, cut into cubes</li>
+                  <li>• 350g yellow pumpkin, peeled and cubed</li>
+                  <li>• 1 cup coconut milk (thick)</li>
+                  <li>• 1 tbsp coconut oil</li>
+                  <li>
+                    • 1 tsp mustard seeds &amp; 1 sprig fresh curry leaves
+                  </li>
+                  <li>• 1 medium onion &amp; 2 cloves garlic, sliced</li>
+                  <li>
+                    • ½ tsp turmeric, 1 tsp coriander powder &amp; ½ tsp cumin
+                  </li>
+                  <li>• 1 green chilli, slit</li>
+                  <li>
+                    • Salt to taste &amp; toasted pumpkin seeds for garnish
+                  </li>
+                </ul>
+              </div>
+              <div class="md:col-span-7 space-y-6">
+                <h3
+                  class="font-headline text-title-lg text-forest-primary border-b border-light-outline-variant pb-2"
+                >
+                  Method
+                </h3>
+                <ol class="space-y-3.5 text-body-md text-charcoal-warm/90">
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >1</span
+                    >
+                    <p>
+                      <strong>Sear tofu:</strong> In a wide pot, heat 1 tsp
+                      coconut oil and lightly sear tofu cubes until lightly
+                      golden; set aside.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >2</span
+                    >
+                    <p>
+                      <strong>Temper:</strong> In the same pot, temper mustard
+                      seeds and curry leaves. Add onions, green chilli and
+                      sliced garlic; sauté until soft.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >3</span
+                    >
+                    <p>
+                      <strong>Cook pumpkin:</strong> Add pumpkin cubes,
+                      turmeric, coriander, cumin and 1 cup water with salt.
+                      Cover and simmer 12 minutes until pumpkin is tender.
+                    </p>
+                  </li>
+                  <li class="flex gap-3">
+                    <span
+                      class="w-7 h-7 rounded-full bg-forest-primary text-white flex-shrink-0 flex items-center justify-center text-label-sm font-bold"
+                      >4</span
+                    >
+                    <p>
+                      <strong>Coconut simmer:</strong> Pour in coconut milk and
+                      add seared tofu. Simmer gently on low heat for 5 minutes
+                      (do not boil hard). Garnish with toasted pumpkin seeds.
+                    </p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div
+              class="pt-6 border-t border-light-outline-variant flex justify-between items-center"
+            >
+              <button
+                onclick="closeRecipeModal(&#39;modal-pumpkin-curry&#39;)"
+                type="button"
+                class="text-forest-primary font-semibold flex items-center gap-1.5 hover:underline"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_back</span
+                >
+                Back to Recipes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-forest-deep text-cream-soft border-t border-forest-primary/30 pt-16 pb-12"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-12"
+      >
+        <div class="md:col-span-4 space-y-4">
+          <div class="p-2 bg-white/95 rounded-xl inline-block shadow-sm">
+            <img
+              src="../public/19.png"
+              alt="Bevy — A promise of goodness"
+              class="h-10 w-auto object-contain"
+            />
+          </div>
+          <p class="font-headline text-xl text-cream-soft/90 italic">
+            A promise of goodness.
+          </p>
+          <p class="text-body-md text-cream-soft/70 leading-relaxed max-w-sm">
+            A premium firm tofu brand by U K Food Industries. Dedicated to
+            simple, wholesome, versatile food crafted with care.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <h4
+            class="text-label-md font-bold uppercase tracking-wider text-[#EED884]"
+          >
+            Explore
+          </h4>
+          <ul class="space-y-2 text-body-md text-cream-soft/80">
+            <li>
+              <a
+                href="../home/index.html"
+                class="hover:text-white transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="../product/OurProduct.html"
+                class="hover:text-white transition-colors"
+                >Our Product</a
+              >
+            </li>
+            <li>
+              <a
+                href="../recipes/Recipes.html"
+                class="hover:text-white transition-colors"
+                >Recipes</a
+              >
+            </li>
+            <li>
+              <a
+                href="../story/OurStory.html"
+                class="hover:text-white transition-colors"
+                >Our Story</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4
+            class="text-label-md font-bold uppercase tracking-wider text-[#EED884]"
+          >
+            Direct Contact
+          </h4>
+          <ul class="space-y-2.5 text-body-md text-cream-soft/80">
+            <li>
+              <a
+                href="mailto:ukfoodindustries@gmail.com"
+                class="flex items-center gap-2 hover:text-white transition-colors group"
+              >
+                <span class="material-symbols-outlined text-base text-[#EED884]"
+                  >mail</span
+                >
+                <span class="truncate">ukfoodindustries@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="tel:+917676211525"
+                class="flex items-center gap-2 hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-base text-[#EED884]"
+                  >call</span
+                >
+                <span>+91 76762 11525</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/917676211525"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 hover:text-emerald-300 transition-colors"
+              >
+                <svg class="w-4 h-4 fill-[#EED884]" viewBox="0 0 24 24">
+                  <path
+                    d="M12.031 2C6.516 2 2.023 6.492 2.023 12.008c0 1.802.48 3.52 1.393 5.02L2 22.023l5.12-1.344a9.98 9.98 0 0 0 4.911 1.328h.004c5.512 0 10.008-4.492 10.008-10.008 0-2.676-1.043-5.191-2.934-7.082A9.95 9.95 0 0 0 12.03 2zm5.836 14.168c-.246.691-1.426 1.324-1.969 1.383-.496.055-1.129.082-3.238-.79-2.707-1.12-4.461-3.867-4.598-4.047-.133-.18-1.094-1.457-1.094-2.781 0-1.324.695-1.977.941-2.242.246-.266.535-.332.715-.332.18 0 .36.004.515.012.168.008.39-.062.61.465.227.543.777 1.902.848 2.043.07.14.117.305.023.492-.094.188-.14.305-.281.473-.14.168-.297.375-.422.504-.14.14-.289.293-.125.574.164.281.727 1.2 1.563 1.945 1.074.961 1.98 1.258 2.262 1.398.281.141.445.117.61-.07.164-.188.703-.82 1.89-1.04.188-.047.375-.023.539.023.164.047 1.047.492 1.227.586.18.094.297.14.34.215.047.078.047.457-.199 1.148z"
+                  ></path>
+                </svg>
+                <span>WhatsApp: +91 76762 11525</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/bevy_in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2 hover:text-pink-300 transition-colors"
+              >
+                <svg class="w-4 h-4 fill-[#EED884]" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  ></path>
+                </svg>
+                <span>Instagram: @bevy_in</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4
+            class="text-label-md font-bold uppercase tracking-wider text-[#EED884]"
+          >
+            Production Facility
+          </h4>
+          <p class="text-body-md text-cream-soft/80 leading-relaxed">
+            U K Food Industries<br />
+            Hattargi, Belagavi, Karnataka, India
+          </p>
+          <div class="pt-2">
+            <a
+              href="../contact/Contact.html"
+              class="inline-flex items-center gap-1.5 text-label-md text-[#EED884] hover:underline font-semibold"
+            >
+              <span class="material-symbols-outlined text-base"
+                >location_on</span
+              >
+              View Google Maps Listing
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 sm:px-8 mt-12 pt-8 border-t border-forest-primary/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-sm text-cream-soft/60"
+      >
+        <p>© 2026 U K Food Industries. All rights reserved. Bevy™.</p>
+        <div class="flex items-center gap-6">
+          <a href="../contact/Contact.html" class="hover:underline">Contact</a>
+          <a href="../enquiries/BusinessEnquiries.html" class="hover:underline"
+            >Business Enquiries</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Recipe Category Filtering
+      function filterRecipes(category, btn) {
+        document.querySelectorAll(".recipe-filter-btn").forEach((b) => {
+          b.className =
+            "recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-cream-soft text-forest-primary hover:bg-forest-primary/10";
+        });
+        if (btn) {
+          btn.className =
+            "recipe-filter-btn px-5 py-2 rounded-full text-label-md font-semibold transition-all bg-forest-primary text-white shadow-2xs";
+        }
+
+        const cards = document.querySelectorAll(".recipe-card");
+        cards.forEach((card) => {
+          if (
+            category === "all" ||
+            card.getAttribute("data-category") === category
+          ) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      }
+
+      function openRecipeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.remove("hidden");
+          document.body.classList.add("overflow-hidden");
+        }
+      }
+
+      function closeRecipeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.add("hidden");
+          document.body.classList.remove("overflow-hidden");
+        }
+      }
+
+      document.querySelectorAll('[id^="modal-"]').forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+          }
+        });
+      });
+
+      window.addEventListener("load", () => {
+        const hash = window.location.hash;
+        if (hash === "#recipe-manchurian") openRecipeModal("modal-manchurian");
+        else if (hash === "#recipe-palak") openRecipeModal("modal-palak");
+        else if (hash === "#recipe-sandwich") openRecipeModal("modal-sandwich");
+        else if (hash === "#recipe-ramen") openRecipeModal("modal-ramen");
+        else if (hash === "#recipe-saute") openRecipeModal("modal-saute");
+        else if (hash === "#recipe-braised") openRecipeModal("modal-braised");
+        else if (hash === "#recipe-tikka-masala")
+          openRecipeModal("modal-tikka-masala");
+        else if (hash === "#recipe-tofu-bhurji")
+          openRecipeModal("modal-tofu-bhurji");
+        else if (hash === "#recipe-butter-masala")
+          openRecipeModal("modal-butter-masala");
+        else if (hash === "#recipe-tikka-biryani")
+          openRecipeModal("modal-tikka-biryani");
+        else if (hash === "#recipe-chilli-tofu")
+          openRecipeModal("modal-chilli-tofu");
+        else if (hash === "#recipe-tikka-skewers")
+          openRecipeModal("modal-tikka-skewers");
+        else if (hash === "#recipe-bell-pepper-masala")
+          openRecipeModal("modal-bell-pepper-masala");
+        else if (hash === "#recipe-pumpkin-curry")
+          openRecipeModal("modal-pumpkin-curry");
+      });
+
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+    </script>
+  </body>
+</html>

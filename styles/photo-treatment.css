@@ -1,0 +1,86 @@
+/* Bevy photo treatment — contrast the image edges, not the food itself. */
+:root {
+  --bevy-photo-forest: #183a2a;
+  --bevy-photo-green: #244b35;
+  --bevy-photo-sage: #a6b39a;
+}
+
+/* Featured product photography: a deep-green mat against light page sections. */
+div.bevy-photo-feature {
+  background: var(--bevy-photo-forest);
+  border-color: var(--bevy-photo-green);
+  padding: clamp(12px, 2vw, 20px);
+  box-shadow: 0 18px 40px -18px rgba(24, 58, 42, .54),
+              0 3px 9px rgba(24, 58, 42, .13);
+}
+.bevy-photo-feature > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .13);
+}
+.bevy-photo-feature > .bevy-photo-caption {
+  color: #f8f4e9;
+}
+.bevy-photo-feature > .bevy-photo-caption > span {
+  min-width: 0;
+}
+
+/* A slim green mat separates lighter recipe and gallery photos from white cards.
+   Existing aspect ratios, crop, labels and hover effects stay intact. */
+div.bevy-photo-tile {
+  box-sizing: border-box;
+  background: var(--bevy-photo-green);
+  border: 5px solid var(--bevy-photo-green);
+}
+div.bevy-photo-tile > img {
+  display: block;
+  border-radius: 3px;
+}
+div.bevy-photo-modal {
+  box-sizing: border-box;
+  border: 6px solid var(--bevy-photo-forest);
+}
+
+/* Use a dark caption strip under the secondary product and video preview photos. */
+div.bevy-photo-panel {
+  background: var(--bevy-photo-forest);
+  padding: 8px 8px 0;
+  border-color: var(--bevy-photo-green);
+  box-shadow: 0 12px 28px -12px rgba(24, 58, 42, .40);
+}
+.bevy-photo-panel .bevy-photo-caption {
+  background: var(--bevy-photo-forest);
+  color: #f8f4e9;
+  border-color: transparent;
+}
+.bevy-photo-panel .bevy-photo-caption > p {
+  color: #f8f4e9;
+}
+.bevy-photo-panel > .bevy-photo-preview {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.bevy-photo-preview > .bevy-preview-overlay {
+  background: rgba(24, 58, 42, .10);
+}
+.bevy-photo-video {
+  box-shadow: 0 12px 28px -12px rgba(24, 58, 42, .40);
+}
+.bevy-photo-video > .bevy-photo-video-screen {
+  box-sizing: border-box;
+  border: 6px solid var(--bevy-photo-forest);
+}
+
+@media (max-width: 639px) {
+  div.bevy-photo-tile, div.bevy-photo-modal {
+    border-width: 4px;
+  }
+  .bevy-photo-feature > .bevy-photo-caption {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
